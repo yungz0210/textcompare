@@ -66,6 +66,8 @@ def init_session_state():
     if 'show_results' not in st.session_state:
         st.session_state.show_results = False
 
+import os
+
 def main():
     st.set_page_config(page_title="Precision Copy Checker", layout="wide")
     init_session_state()
@@ -118,6 +120,19 @@ def main():
 
     st.title("Precision Copy Checker")
     st.write("Compare two text inputs for 100% string parity, with support for multilingual and RTL characters.")
+
+    # Download README Button
+    if os.path.exists("README.md"):
+        with open("README.md", "r", encoding="utf-8") as f:
+            readme_content = f.read()
+        st.download_button(
+            label="📄 Download README",
+            data=readme_content,
+            file_name="README.md",
+            mime="text/markdown",
+            use_container_width=False
+        )
+    st.divider()
 
     # Callbacks for clearing state
     def clear_all():
